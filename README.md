@@ -8,6 +8,10 @@ leaving the cluster.
 
 ## Install
 
+The public HTTP Helm channel and its version-preserving publication procedure
+are documented in [HELM-REPOSITORY.md](HELM-REPOSITORY.md). Existing OCI consumers
+can continue using the original published location below.
+
 ```bash
 helm install mihomos-cluster \
   oci://ghcr.io/re8ch/charts/mihomos-cluster \
