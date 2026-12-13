@@ -13,6 +13,24 @@ KUBE_API = urllib.request.build_opener(
     urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=CTX)
 )
 
+def failure_reason(exc):
+    reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    for kind, label in (
+        (socket.gaierror, "dns"),
+        (TimeoutError, "timeout"),
+        (ssl.SSLCertVerificationError, "certificate"),
+        (ssl.SSLError, "tls"),
+        (ConnectionRefusedError, "refused"),
+        (ConnectionResetError, "reset"),
+    ):
+        if isinstance(reason, kind):
+            return label
+    # Tunnel errors may contain upstream addresses or response text.
+    if isinstance(reason, OSError) and str(reason).startswith("Tunnel connection failed:"):
+        return "tunnel"
+    return "other"
+
+
 def request(url, opener=DIRECT, timeout=8, expected_status=None):
     started = time.monotonic()
     try:
@@ -23,7 +41,7 @@ def request(url, opener=DIRECT, timeout=8, expected_status=None):
         ok = exc.code == expected_status if expected_status is not None else exc.code in (401, 403)
         return {"ok": ok, "status": exc.code, "latencyMs": round((time.monotonic()-started)*1000)}
     except Exception as exc:
-        return {"ok": False, "error": type(exc).__name__, "latencyMs": round((time.monotonic()-started)*1000)}
+        return {"ok": False, "error": type(exc).__name__, "reason": failure_reason(exc), "latencyMs": round((time.monotonic()-started)*1000)}
 
 def api(path, method="GET", body=None):
     req = urllib.request.Request(API + path, method=method, headers=HEADERS,
@@ -71,5 +89,5 @@ def collect():
 
 while True:
     try: publish(collect())
-    except Exception as exc: print(json.dumps({"node":NODE,"error":repr(exc)}), flush=True)
+    except Exception as exc: print(json.dumps({"node":NODE,"error":type(exc).__name__,"reason":failure_reason(exc)}), flush=True)
     time.sleep(int(os.getenv("INTERVAL_SECONDS", "60")))
