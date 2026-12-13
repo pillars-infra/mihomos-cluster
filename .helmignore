@@ -1,0 +1,9 @@
+.git/
+.git
+.github/
+tests/
+scripts/
+AGENTS.md
+CLAUDE.md
+__pycache__/
+*.pyc
