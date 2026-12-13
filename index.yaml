@@ -1,8 +1,44 @@
 {
   "apiVersion": "v1",
-  "generated": "2026-12-05T20:10:17.337539+08:00",
+  "generated": "2026-12-14T00:22:50.788003+08:00",
   "entries": {
     "mihomos-cluster": [
+      {
+        "name": "mihomos-cluster",
+        "home": "https://github.com/pillars-infra/mihomos-cluster",
+        "sources": [
+          "https://github.com/pillars-infra/mihomos-cluster",
+          "https://github.com/MetaCubeX/mihomo"
+        ],
+        "version": "0.1.2",
+        "description": "Bidirectional CN/global Mihomo egress fabric with per-node consumers and telemetry.",
+        "keywords": [
+          "mihomo",
+          "egress",
+          "geo-routing",
+          "kubernetes",
+          "headlamp"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform"
+          }
+        ],
+        "icon": "https://raw.githubusercontent.com/MetaCubeX/mihomo/Meta/docs/logo.png",
+        "apiVersion": "v2",
+        "appVersion": "1.19.29",
+        "annotations": {
+          "artifacthub.io/category": "networking",
+          "artifacthub.io/changes": "- kind: added\n  description: Per-node CN/global consumers, healthy exit providers and Headlamp telemetry.\n",
+          "artifacthub.io/license": "Apache-2.0"
+        },
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/mihomos-cluster/mihomos-cluster-0.1.2.tgz"
+        ],
+        "created": "2026-12-14T00:22:50.788811+08:00",
+        "digest": "ab14fa5e109f8660d378fb2775e9f3dc1a01a700945a9a8ca63a4f65f0d47c90"
+      },
       {
         "name": "mihomos-cluster",
         "home": "https://github.com/re8ch/mihomos-cluster",
